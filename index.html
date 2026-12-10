@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Balzac — Brasserie parisienne · Arc de Triomphe</title>
+<meta name="description" content="Brasserie Le Balzac, 29 avenue de Friedland, Paris 8e, à deux pas de l'Arc de Triomphe. Cuisine familiale, ardoise du jour, terrasse et privatisation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1400&q=70&auto=format&fit=crop">
+<style>
+:root{--red:#b3261e;--red2:#8e1b15;--ink:#111;--cream:#f6f0e4;--gold:#c9a45c;--board:#1d2421}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1220px,92vw);margin:auto}
+.disp{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+/* top bar */
+.topbar{background:var(--ink);color:var(--cream);font-size:.78rem;letter-spacing:.06em}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+.status.closed i{background:#f87171;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+nav{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:"DM Serif Display",serif;font-size:1.9rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{display:inline-grid;place-items:center;width:40px;height:40px;background:var(--red);color:var(--cream);font-family:"Big Shoulders Display";font-size:1.4rem;border-radius:50%}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:.9rem}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--cream);text-decoration:none;padding:14px 24px;font-weight:600;font-size:.92rem;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.ghost{background:var(--cream);color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100vh - 110px);border-bottom:2px solid var(--ink)}
+.hero-txt{padding:7vh 5vw 6vh 4vw;display:flex;flex-direction:column;justify-content:center;position:relative}
+.kicker{display:inline-block;align-self:flex-start;border:2px solid var(--ink);padding:6px 14px;font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:#fff}
+.hero h1{font-size:clamp(3.4rem,7.6vw,7.4rem);line-height:.86;margin:22px 0 18px;font-weight:900}
+.hero h1 .r{color:var(--red);display:block}
+.hero h1 span{display:block;opacity:0;transform:translateY(30px);animation:in .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}
+@keyframes in{to{opacity:1;transform:none}}
+.hero .sub{font-family:"DM Serif Display",serif;font-size:clamp(1.3rem,2vw,1.7rem);max-width:520px;line-height:1.25}
+.hero .sub em{color:var(--red)}
+.hero .ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.hero-img{position:relative;border-left:2px solid var(--ink);overflow:hidden;background:url("https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1400&q=70&auto=format&fit=crop") center/cover}
+.stamp{position:absolute;left:-1px;bottom:36px;background:var(--red);color:var(--cream);padding:18px 24px;border:2px solid var(--ink);border-left:0}
+.stamp .disp{font-size:2.2rem;line-height:.9;font-weight:800}
+.stamp small{font-size:.78rem;opacity:.85}
+.badge{position:absolute;right:28px;top:28px;width:128px;height:128px;border-radius:50%;background:var(--cream);border:2px solid var(--ink);display:grid;place-items:center;text-align:center;font-family:"DM Serif Display";font-size:1rem;line-height:1.1;animation:spin 18s linear infinite}
+.badge span{animation:spin 18s linear infinite reverse;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* marquee */
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;border-bottom:2px solid var(--ink)}
+.marquee div{display:flex;gap:48px;white-space:nowrap;padding:16px 0;width:max-content;animation:mq 28s linear infinite}
+.marquee span{font-family:"Big Shoulders Display";font-weight:800;font-size:1.8rem;text-transform:uppercase}
+.marquee span:nth-child(even){color:var(--gold);font-family:"DM Serif Display";text-transform:none;font-style:italic;font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+.h2{font-size:clamp(2.8rem,6vw,5.4rem);line-height:.9;font-weight:900}
+.h2 em{font-family:"DM Serif Display";font-style:italic;text-transform:none;color:var(--red);font-weight:400}
+/* day */
+.day{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin-top:50px;background:#fff}
+.slot{padding:30px 26px;border-right:2px solid var(--ink);transition:background .3s,color .3s}
+.slot:last-child{border-right:0}
+.slot:hover{background:var(--red);color:var(--cream)}
+.slot .t{font-family:"Big Shoulders Display";font-weight:800;font-size:3rem;line-height:1}
+.slot h3{font-family:"DM Serif Display";font-weight:400;font-size:1.5rem;margin:8px 0}
+.slot p{font-size:.9rem;opacity:.85}
+.slot .p{display:inline-block;margin-top:14px;font-weight:600;font-size:.82rem;border-top:1px solid currentColor;padding-top:8px}
+/* ardoise */
+.ardoise{background:var(--board);color:#f1efe8;position:relative}
+.ardoise::before{content:"";position:absolute;inset:0;opacity:.25;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.08),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.06),transparent 45%)}
+.ard-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative}
+.board{border:14px solid #6b4a2b;outline:2px solid #3a2716;padding:44px 40px;background:#232b27;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
+.board h3{font-family:Caveat,cursive;font-size:3rem;text-align:center;line-height:1;color:#fff}
+.board .date{font-family:Caveat;text-align:center;color:var(--gold);font-size:1.4rem;margin-bottom:22px}
+.board li{list-style:none;font-family:Caveat;font-size:1.9rem;line-height:1.15;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:12px}
+.board li small{font-size:1.2rem;color:#cbd5c7}
+.ardoise .h2{color:#fff}
+.ardoise p.lead{font-size:1.05rem;opacity:.85;max-width:460px;margin:22px 0 30px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.15)}
+.prices div{background:var(--board);padding:18px}
+.prices b{display:block;font-family:"Big Shoulders Display";font-size:1.7rem;font-weight:800;color:var(--gold)}
+.prices span{font-size:.85rem;opacity:.8}
+/* privatise */
+.priv{display:grid;grid-template-columns:.95fr 1.05fr;gap:0;border:2px solid var(--ink);background:#fff}
+.priv img{width:100%;height:100%;object-fit:cover;min-height:420px;border-right:2px solid var(--ink)}
+.priv .txt{padding:56px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+.opts span{border:2px solid var(--ink);padding:8px 16px;border-radius:40px;font-weight:600;font-size:.88rem}
+.priv p{font-size:1.02rem;max-width:480px}
+.quote{text-align:center;padding:90px 0 20px}
+.quote q{font-family:"DM Serif Display";font-size:clamp(2rem,4vw,3.4rem);display:block}
+.quote small{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+/* infos */
+.infos{display:grid;grid-template-columns:1fr 1fr 1.3fr;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.infos>div{padding:50px 40px;border-right:2px solid var(--ink)}
+.infos h3{font-size:1.6rem;font-weight:800;margin-bottom:16px;color:var(--red)}
+.infos p,.infos li{font-size:1rem}
+.infos a{text-decoration:none;font-weight:600}.infos a:hover{color:var(--red)}
+.infos ul{list-style:none}
+.infos li{display:flex;justify-content:space-between;border-bottom:1px solid #d9d0bd;padding:8px 0}
+.infos li.today{color:var(--red);font-weight:600}
+.infos iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.infos .map{padding:0;border-right:0}
+footer{background:var(--ink);color:#bbb;padding:36px 0;font-size:.82rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+footer b{color:var(--cream)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.mcta{display:none}
+@media(max-width:960px){
+ nav ul{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero-img{min-height:58vh;border-left:0;border-top:2px solid var(--ink)}
+ .badge{width:100px;height:100px;font-size:.85rem}
+ .day{grid-template-columns:1fr 1fr}.slot:nth-child(2){border-right:0}.slot:nth-child(-n+2){border-bottom:2px solid var(--ink)}
+ .ard-grid,.priv,.infos{grid-template-columns:1fr}
+ .priv img{min-height:280px;border-right:0;border-bottom:2px solid var(--ink)}
+ .priv .txt{padding:36px 24px}
+ .infos>div{border-right:0;border-bottom:2px solid var(--ink)}
+ section{padding:80px 0}
+ .topbar .addr{display:none}
+ .mcta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;border-top:2px solid var(--ink)}
+ .mcta a{flex:1;text-align:center;padding:16px;font-weight:600;text-decoration:none;background:var(--cream)}
+ .mcta a:first-child{background:var(--red);color:var(--cream);border-right:2px solid var(--ink)}
+ footer{padding-bottom:80px}
+}
+@media(max-width:520px){.day{grid-template-columns:1fr}.slot{border-right:0;border-bottom:2px solid var(--ink)}.slot:last-child{border-bottom:0}.board{padding:30px 20px}.board li{font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 span,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span class="status" id="status"><i></i><span id="statusTxt">Lun – ven 7h – 23h · sam 9h – 20h</span></span><span class="addr">29 avenue de Friedland · 75008 Paris · Métro Charles de Gaulle – Étoile</span></div></div>
+<nav><div class="wrap">
+ <a class="logo" href="#"><b>B</b>Le Balzac</a>
+ <ul><li><a href="#journee">La journée</a></li><li><a href="#ardoise">L'ardoise</a></li><li><a href="#privatiser">Privatiser</a></li><li><a href="#infos">Infos</a></li></ul>
+ <a class="btn" href="tel:+33145633050">Réserver</a>
+</div></nav>
+
+<header class="hero">
+ <div class="hero-txt">
+  <span class="kicker">Brasserie · Paris 8e · Arc de Triomphe</span>
+  <h1 class="disp"><span>«&nbsp;Honoré&nbsp;»</span><span>de vous</span><span class="r">recevoir.</span></h1>
+  <p class="sub">Une cuisine familiale, l'ardoise du jour et une grande terrasse à deux pas des Champs-Élysées. <em>Faites comme chez vous.</em></p>
+  <div class="ctas"><a class="btn" href="tel:+33145633050">Appeler le 01 45 63 30 50</a><a class="btn ghost" href="#ardoise">Voir l'ardoise</a></div>
+ </div>
+ <div class="hero-img" role="img" aria-label="Terrasse de café parisien">
+  <div class="badge"><span>Depuis le<br>café du matin<br>jusqu'au dîner</span></div>
+  <div class="stamp"><div class="disp">29 av. de Friedland</div><small>À 3 minutes de l'Arc de Triomphe</small></div>
+ </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+ <span>Petit-déjeuner</span><span>café crème</span><span>Déjeuner</span><span>plat du jour</span><span>Apéritif</span><span>champagne &amp; cocktails</span><span>Dîner</span><span>en terrasse</span>
+ <span>Petit-déjeuner</span><span>café crème</span><span>Déjeuner</span><span>plat du jour</span><span>Apéritif</span><span>champagne &amp; cocktails</span><span>Dîner</span><span>en terrasse</span>
+</div></div>
+
+<section id="journee"><div class="wrap">
+ <h2 class="h2 disp rv">Une journée <em>au Balzac</em></h2>
+ <div class="day rv">
+  <div class="slot"><div class="t">7h</div><h3>Le petit-déjeuner</h3><p>Café, viennoiseries et jus pressés avant le bureau.</p><span class="p">9 – 15 €</span></div>
+  <div class="slot"><div class="t">12h</div><h3>Le déjeuner</h3><p>Les plats du jour à l'ardoise et de grandes salades.</p><span class="p">Plats 21,20 – 29,50 €</span></div>
+  <div class="slot"><div class="t">18h</div><h3>L'apéritif</h3><p>Champagne, vins, bières et cocktails en terrasse, et le sport à l'écran.</p><span class="p">Bar &amp; terrasse</span></div>
+  <div class="slot"><div class="t">20h</div><h3>Le dîner</h3><p>Une cuisine de brasserie généreuse, dans une salle spacieuse.</p><span class="p">Jusqu'à 23h en semaine</span></div>
+ </div>
+</div></section>
+
+<section class="ardoise" id="ardoise"><div class="wrap ard-grid">
+ <div class="rv">
+  <h2 class="h2 disp">L'ardoise <em style="color:var(--gold)">du jour</em></h2>
+  <p class="lead">Ici, la cuisine est familiale : chaque jour, le chef écrit ses plats à la craie. Des recettes de grand-mère, mijotées comme il se doit.</p>
+  <div class="prices">
+   <div><b>9 – 15 €</b><span>Petits-déjeuners</span></div>
+   <div><b>17,30 – 19,50 €</b><span>Salades</span></div>
+   <div><b>21,20 – 29,50 €</b><span>Plats</span></div>
+   <div><b>7,50 – 9,90 €</b><span>Desserts</span></div>
+  </div>
+  <p style="font-size:.8rem;opacity:.6;margin-top:16px">Prix indicatifs, susceptibles d'évoluer. Carte complète sur place.</p>
+ </div>
+ <div class="board rv" aria-label="Exemples de plats du jour">
+  <h3>Plats du jour</h3><div class="date" id="today">Aujourd'hui</div>
+  <ul>
+   <li>Petit salé aux lentilles <small>maison</small></li>
+   <li>Blanquette de veau à l'ancienne <small>mijotée</small></li>
+   <li>Bœuf gros sel <small>tradition</small></li>
+   <li>Osso bucco milanaise <small>du chef</small></li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="privatiser"><div class="wrap">
+ <div class="priv rv">
+  <img loading="lazy" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1000&q=70&auto=format&fit=crop" alt="Groupe d'amis autour d'une table">
+  <div class="txt">
+   <h2 class="h2 disp" style="font-size:clamp(2.4rem,4.4vw,4rem)">Votre événement, <em>chez nous</em></h2>
+   <div class="opts"><span>Une table</span><span>Une salle</span><span>Tout le Balzac</span></div>
+   <p>Déjeuner d'équipe, dîner d'affaires, apéritif privé ou anniversaire : nous privatisons une table, une salle ou tout l'établissement, à deux pas de l'Étoile.</p>
+   <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn" href="mailto:emdtriomphe@gmail.com?subject=Privatisation%20Le%20Balzac">Demander un devis</a><a class="btn ghost" href="tel:+33145633050">Nous appeler</a></div>
+  </div>
+ </div>
+ <div class="quote rv"><q>Nice small brasserie!</q><small>Avis client publié sur notre page</small></div>
+</div></section>
+
+<section class="infos" id="infos" style="padding:0">
+ <div class="rv"><h3 class="disp">Horaires</h3>
+  <ul id="hours"><li data-d="1"><span>Lundi</span><span>7h – 23h</span></li><li data-d="2"><span>Mardi</span><span>7h – 23h</span></li><li data-d="3"><span>Mercredi</span><span>7h – 23h</span></li><li data-d="4"><span>Jeudi</span><span>7h – 23h</span></li><li data-d="5"><span>Vendredi</span><span>7h – 23h</span></li><li data-d="6"><span>Samedi</span><span>9h – 20h</span></li><li data-d="0"><span>Dimanche</span><span>Fermé</span></li></ul>
+ </div>
+ <div class="rv"><h3 class="disp">Contact</h3>
+  <p>29 avenue de Friedland<br>75008 Paris</p><br>
+  <p><a href="tel:+33145633050">+33 1 45 63 30 50</a><br><a href="mailto:emdtriomphe@gmail.com">emdtriomphe@gmail.com</a></p><br>
+  <p style="font-size:.85rem;opacity:.75">Terrasse · Wi-Fi · À emporter · Animaux bienvenus · CB, AMEX, tickets restaurant</p>
+ </div>
+ <div class="map"><iframe loading="lazy" title="Carte Le Balzac" src="https://www.google.com/maps?q=Le+Balzac,+29+avenue+de+Friedland,+75008+Paris&output=embed"></iframe></div>
+</section>
+
+<footer><div class="wrap"><span><b>Le Balzac</b> · Brasserie parisienne · 29 av. de Friedland, Paris 8e</span><span>Site de démonstration non officiel · Démo réalisée par <b>David Oliver</b></span></div></footer>
+<div class="mcta"><a href="tel:+33145633050">Appeler</a><a href="https://www.google.com/maps/search/?api=1&query=29+avenue+de+Friedland+75008+Paris" target="_blank" rel="noopener">Itinéraire</a></div>
+<script>
+(function(){
+ const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+ const g=t=>p.find(x=>x.type===t).value;const days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+ const d=days[g('weekday')],m=+g('hour')*60+ +g('minute');
+ const open=(d>=1&&d<=5&&m>=420&&m<1380)||(d===6&&m>=540&&m<1200);
+ const s=document.getElementById('status');s.classList.toggle('closed',!open);
+ document.getElementById('statusTxt').textContent=(open?'Ouvert maintenant':'Fermé pour le moment')+' · lun – ven 7h – 23h · sam 9h – 20h';
+ const li=document.querySelector('#hours li[data-d="'+d+'"]');if(li)li.classList.add('today');
+ document.getElementById('today').textContent=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>

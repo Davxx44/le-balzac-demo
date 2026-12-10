@@ -1,2 +1,5 @@
-# le-balzac-demo
-Démo de site web — Le Balzac, brasserie parisienne, Paris 8e (démo non officielle par David Oliver)
+# Le Balzac — demo
+
+Démo de site web pour la brasserie Le Balzac (29 avenue de Friedland, Paris 8e). Site statique servi par GitHub Pages.
+
+Site de démonstration non officiel, réalisé par David Oliver. Photos : Unsplash.
